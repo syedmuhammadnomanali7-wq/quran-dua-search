@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import HomeSurahSearch from "./home-surah-search";
 
 interface Surah {
   number: number;
@@ -110,7 +111,7 @@ export default async function SurahsPage() {
         </div>
       </section>
 
-      {/* SURAH LIST */}
+      {/* SURAH LIST AND SEARCH */}
       <section className="mx-auto max-w-7xl px-5 py-14">
         {surahs === null ? (
           <div className="rounded-2xl border border-red-200 bg-white p-10 text-center">
@@ -138,7 +139,7 @@ export default async function SurahsPage() {
                   All Surahs
                 </h3>
                 <p className="mt-2 text-sm text-[#78877E]">
-                  Browse the complete collection of Quranic chapters.
+                  Browse and search the complete collection of Quranic chapters.
                 </p>
               </div>
 
@@ -147,47 +148,7 @@ export default async function SurahsPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {surahs.map((surah) => (
-                <Link
-                  key={surah.number}
-                  href={`/surahs/${surah.number}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-[#E8E3D6] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#145B45] hover:shadow-lg"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF2EC] font-bold text-[#145B45] transition group-hover:bg-[#145B45] group-hover:text-white">
-                    {surah.number}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <h4 className="truncate font-bold text-[#173C32]">
-                      {surah.englishName}
-                    </h4>
-
-                    <p className="mt-1 text-xs text-[#78877E]">
-                      {surah.englishNameTranslation}
-                    </p>
-
-                    <p className="mt-2 text-xs text-[#9A9F96]">
-                      {surah.numberOfAyahs} Ayahs · {surah.revelationType}
-                    </p>
-                  </div>
-
-                  <div className="shrink-0 text-right">
-                    <p
-                      dir="rtl"
-                      lang="ar"
-                      className="text-2xl text-[#B38A3C]"
-                    >
-                      {surah.name}
-                    </p>
-
-                    <span className="mt-1 block text-xs text-[#145B45]">
-                      Read →
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <HomeSurahSearch surahs={surahs} />
           </>
         )}
       </section>
